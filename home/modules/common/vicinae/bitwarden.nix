@@ -31,7 +31,7 @@
         (inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkRayCastExtension {
           name = "bitwarden";
           rev = "refs/heads/main";
-          sha256 = "sha256-IFlA/ccMVfMsB2OgzXk7BmyIMmsfkxVa/Gt2rWMxrgs=";
+          sha256 = "sha256-ZZiD2Hw7BDmo+bCEH4lSIWfliAldDFcHrjaPoTNksxI=";
           installPhase = ''
             runHook preInstall
             mkdir -p $out
