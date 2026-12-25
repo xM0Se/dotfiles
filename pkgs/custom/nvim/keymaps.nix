@@ -39,6 +39,20 @@ _: {
       key = "<leader>m";
       mode = "n";
       silent = true;
+      action = ":Telescope git_files";
+      desc = "fuzzy find git tracked files";
+    }
+    {
+      key = "<leader>y";
+      mode = "n";
+      silent = true;
+      action = ''"+y'';
+      desc = "Copy to system clipboard";
+    }
+    {
+      key = "<leader>m";
+      mode = "n";
+      silent = true;
       action = "<cmd>Markview toggle<cr>";
       desc = "toggel markdown viewer";
     }
