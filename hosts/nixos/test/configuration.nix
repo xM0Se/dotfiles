@@ -31,12 +31,14 @@
       imports = [
         (self + "/home/configurations/nixos.nix")
         (self + "/home/users/moritz.nix")
+        ./sops.nix
       ];
     };
     root = {
       imports = [
         (self + "/home/configurations/nixos.nix")
         (self + "/home/users/root.nix")
+        ./sops.nix
       ];
     };
   };
