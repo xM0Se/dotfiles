@@ -3,13 +3,24 @@
   pkgs,
   config,
   ...
-}: {
+}: let
+  copy =
+    if pkgs.stdenv.hostPlatform.isDarwin
+    then "pbcopy"
+    else if config.wayland.windowManager.hyprland.enable
+    then "wl-copy"
+    else "";
+in {
   options = {
     tmux.enable =
       lib.mkEnableOption "tmux";
   };
 
   config = lib.mkIf config.tmux.enable {
+    home.packages = lib.optionals config.wayland.windowManager.hyprland.enable [
+      pkgs.wl-clipboard
+    ];
+
     programs.zsh.prezto.tmux.autoStartRemote = true;
 
     programs.tmux = {
@@ -20,13 +31,11 @@
       terminal = "xterm-256color";
       newSession = true;
       plugins = with pkgs; [
-        {
-          plugin = tmuxPlugins.copy-toolkit;
-          extraConfig = ''
-          '';
-        }
+        tmuxPlugins.copy-toolkit
       ];
       extraConfig = ''
+        set -g set-clipboard on
+
         vim_pattern='(\S+/)?g?\.?(view|l?n?vim?x?|fzf)(diff)?(-wrapped)?'
         is_vim="ps -o state= -o comm= -t '#{pane_tty}' \
             | grep -iqE '^[^TXZ ]+ +$vim_pattern$'"
@@ -46,8 +55,14 @@
         bind-key -T copy-mode-vi 'C-l' select-pane -R
         bind-key -T copy-mode-vi 'C-\' select-pane -l
 
+        bind y copy-mode
+        bind-key -n C-y run-shell -b "${pkgs.python3}/bin/python3 ${pkgs.tmuxPlugins.copy-toolkit}/share/tmux-plugins/copy-toolkit/copytk.py quickcopy"
+        bind-key -n C-s run-shell -b "${pkgs.python3}/bin/python3 ${pkgs.tmuxPlugins.copy-toolkit}/share/tmux-plugins/copy-toolkit/copytk.py easycopy --search-nkeys 1"
+        set -g @copytk-copy-command "${copy}"
+
+
         bind-key -T copy-mode-vi v send-keys -X begin-selection
-        bind-key -T copy-mode-vi y send-keys -X copy-selection-pipe "pbcopy" # Use xclip for Linux
+        bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "${copy}"
 
         bind r source-file ~/.config/tmux/tmux.conf \; display-message "Config reloaded"
 
@@ -85,6 +100,22 @@
         set-option -g status-style bg=#232136,fg=#e0def4
         set-option -g status-right "[#H] "
         set-option -g status-left "[#S] [#W]"
+
+        #unbinds
+        # Prefix + pane splitting
+        unbind '"'
+        unbind %
+        # Prefix + pane resizing
+        unbind Up
+        unbind Down
+        unbind Left
+        unbind Right
+        # Prefix + pane/window movement
+        unbind '{'
+        unbind '}'
+        # Prefix + kill pane/window
+        unbind x
+        unbind &
       '';
     };
   };
