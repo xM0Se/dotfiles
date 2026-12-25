@@ -5,11 +5,10 @@
   ...
 }: {
   imports = [
-    ../modules/common/vesktop
+    # ../modules/common/vesktop
     ../modules/common/zsh
     ../modules/common/git
-    ../modules/common/zen
-    ../modules/common/sops
+    # ../modules/common/sops
     ../modules/common/vicinae
     ../modules/common/radicle
     ../modules/common/ghostty
@@ -18,27 +17,31 @@
     ../modules/nixos/hyprland
     ../modules/nixos/waybar
     ../modules/nixos/hyprlock
+    ../modules/nixos/anki
+    ../modules/common/orcaslicer
+    ../modules/common/stylix
   ];
 
+  orcaslicer.enable = true;
   git.enable = true;
   vicinae.enable = true;
   radicle.enable = true;
-  sops.enable = false;
   ghostty.enable = true;
   zsh.enable = true;
   wallpaper.enable = true;
-
-  sops = {
-    defaultSopsFile = "${self}/secrets/nixos-test.yaml";
-    defaultSopsFormat = "yaml";
-    age.keyFile = "/var/lib/sops-nix/key.txt";
-  };
+  nixpkgs.config.allowUnfree = true;
 
   home = {
     packages = [
       inputs.colmena.packages.${pkgs.stdenv.hostPlatform.system}.colmena
       pkgs.sops
+      # pkgs.tor-browser
+      pkgs.mullvad-browser
+      pkgs.freecad
+      pkgs.kicad
+      pkgs.libreoffice
       self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
+      pkgs.twingate
     ];
 
     sessionVariables = {
