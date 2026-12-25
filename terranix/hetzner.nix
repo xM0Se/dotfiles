@@ -98,7 +98,7 @@ in {
         target_user = "root";
 
         extra_environment = {
-          DECRYPTION_KEY = "\${data.sops_file.opentofu.data[\"${hostname}.sops\"]}";
+          DECRYPTION_KEY = "\${data.sops_file.opentofu.data[\"servers.${hostname}.sops\"]}";
         };
 
         extra_files_script = "${pkgs.writeScript "prepare-secrets" ''
