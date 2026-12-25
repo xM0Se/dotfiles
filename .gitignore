@@ -1,2 +1,3 @@
 terranix/default/.terraform/
 terranix/default/config.tf.json
+**/.DS_Store
