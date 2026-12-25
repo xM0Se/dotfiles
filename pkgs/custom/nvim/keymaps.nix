@@ -72,7 +72,7 @@ _: {
             "  imports = [",
             "  ];",
             "",
-            "  option = {",
+            "  options = {",
             '    placeholder.enable =',
             '      lib.mkEnableOption "placeholder";',
             "  };",
