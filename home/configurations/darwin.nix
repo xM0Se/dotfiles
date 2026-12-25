@@ -19,6 +19,8 @@
     ../modules/darwin/widgets.nix
     ../modules/common/wallpaper
     ../modules/darwin/borders
+    ../modules/common/stylix
+
     inputs.self.homeModules.sketchybar
   ];
 
