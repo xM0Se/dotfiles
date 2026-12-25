@@ -9,6 +9,14 @@
   };
 
   sops.secrets = {
+    "nixos/nixos-laptop/moritz" = {
+      path = "${config.home.homeDirectory}/.ssh/nixos-laptop-moritz";
+      mode = "0600";
+    };
+    "nixos/nixos-laptop/deploy" = {
+      path = "${config.home.homeDirectory}/.ssh/nixos-laptop-deploy";
+      mode = "0600";
+    };
     "nixos/nixos-test/xM0Se" = {
       path = "${config.home.homeDirectory}/.ssh/nixos-test-xM0Se";
       mode = "0600";
@@ -27,6 +35,21 @@
     enable = true;
     enableDefaultConfig = false;
     settings = {
+      "inventory-deploy" = {
+        HostName = "inventory.fritz.box";
+        User = "deploy";
+        IdentityFile = "~/.ssh/inventory-deploy";
+      };
+      "nixos-laptop-moritz" = {
+        HostName = "192.168.44.223";
+        User = "moritz";
+        IdentityFile = "~/.ssh/nixos-laptop-moritz";
+      };
+      "nixos-laptop-deploy" = {
+        HostName = "192.168.44.223";
+        User = "deploy";
+        IdentityFile = "~/.ssh/nixos-laptop-deploy";
+      };
       "nixos-test-xM0Se" = {
         HostName = "192.168.2.5";
         User = "xM0Se";
