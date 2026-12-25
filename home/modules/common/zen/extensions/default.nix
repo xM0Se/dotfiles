@@ -18,7 +18,7 @@ in {
     ./multiAccountContainers.nix
     ./tampermonkey.nix
     ./prettierLichess.nix
-    ./tridactyl.nix
+    # ./tridactyl.nix
   ];
   options.zen.extensions.enable = lib.mkEnableOption "installs all extensions";
   config = lib.mkIf cfg.enable {
@@ -47,8 +47,8 @@ in {
         lib.mkDefault true;
       prettierLichess.enable =
         lib.mkDefault true;
-      tridactyl.enable =
-        lib.mkDefault true;
+      # tridactyl.enable =
+      # lib.mkDefault true;
     };
   };
 }

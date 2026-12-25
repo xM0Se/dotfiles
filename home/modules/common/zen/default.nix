@@ -3,7 +3,7 @@
     inputs.zen-browser.homeModules.beta
     ./containers.nix
     ./spaces.nix
-    ./extensions/extensions.nix
+    ./extensions
     ./search.nix
     ./mods.nix
     ./user-chrome-css.nix
