@@ -15,6 +15,8 @@
     (self + "/home/users/xm0se.nix")
   ];
 
+  nix.settings.trusted-users = ["xm0se"];
+
   users.users.xm0se.home = "/Users/xm0se";
 
   system = {
