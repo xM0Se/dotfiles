@@ -10,6 +10,7 @@
   imports = [
     ./hardware-configuration.nix
     ./disko.nix
+    ./preservation.nix
     (self + "/configuration/configurations/nixos.nix")
   ];
 
@@ -21,7 +22,7 @@
     defaultSopsFile = "${self}/secrets/nixos-test.yaml";
     defaultSopsFormat = "yaml";
     age = {
-      keyFile = "/var/lib/sops-nix/key.txt";
+      keyFile = "/persistent/var/lib/sops-nix/key.txt";
       sshKeyPaths = [];
     };
   };
@@ -52,11 +53,9 @@
 
   time.timeZone = "Europe/Berlin";
 
-  sops = {
-    secrets = {
-      "userPasswords/moritz".neededForUsers = true;
-      "userPasswords/root".neededForUsers = true;
-    };
+  sops.secrets = {
+    "userPasswords/moritz".neededForUsers = true;
+    "userPasswords/root".neededForUsers = true;
   };
 
   users = {
@@ -66,7 +65,6 @@
         shell = pkgs.zsh;
         isNormalUser = true;
         extraGroups = ["wheel" "input"]; # !!MASSIVE SECURITY ISSUE!! Adding input to user group causes everything running under that user has access to all keystrokes !!
-        home = "/moritz";
         hashedPasswordFile = config.sops.secrets."userPasswords/moritz".path;
         openssh.authorizedKeys.keys = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJK1atrcGj/65s4ADf2/m3vInIkCZejT8fzIbsnpu/HJ nixos-test-xM0Se"];
       };

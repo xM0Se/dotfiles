@@ -3,52 +3,73 @@
     inputs.disko.nixosModules.disko
   ];
 
-  disko.devices = {
-    disk.disk1 = {
-      type = "disk";
-      device = "/dev/nvme0n1";
+  fileSystems."/nix".neededForBoot = true;
+  fileSystems."/persistent".neededForBoot = true;
 
-      content = {
-        type = "gpt";
+  disko.devices.nodev = {
+    "/" = {
+      fsType = "tmpfs";
+      mountOptions = [
+        "size=35%" # with 16gigabytes ram 5.6gigabytes
+        "mode=755"
+      ];
+    };
+  };
 
-        partitions = {
-          esp = {
-            name = "ESP";
-            size = "500M";
-            type = "EF00";
+  disko.devices.disk.main = {
+    device = "/dev/disk/by-id/nvme-eui.e8238fa6bf530001001b444a44d20bcd";
+    type = "disk";
 
-            content = {
-              type = "filesystem";
-              format = "vfat";
-              mountpoint = "/boot";
-            };
-          };
+    content = {
+      type = "gpt";
 
-          root = {
-            name = "root";
-            size = "100%";
-
-            content = {
-              type = "lvm_pv";
-              vg = "pool";
-            };
+      partitions = {
+        esp = {
+          name = "ESP";
+          size = "1G";
+          type = "EF00";
+          content = {
+            type = "filesystem";
+            format = "vfat";
+            mountpoint = "/boot";
+            mountOptions = ["umask=0077"];
           };
         };
-      };
-    };
 
-    lvm_vg = {
-      pool = {
-        type = "lvm_vg";
+        luks = {
+          size = "100%";
 
-        lvs = {
-          root = {
-            size = "100%VG";
+          content = {
+            type = "luks";
+            name = "crypted"; # password = root password
+            settings.allowDiscards = true;
 
             content = {
-              type = "filesystem";
-              format = "ext4";
-              mountpoint = "/";
+              type = "btrfs";
+              extraArgs = ["-f"];
+
+              subvolumes = {
+                "/nix" = {
+                  mountpoint = "/nix";
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                };
+
+                "/persistent" = {
+                  mountpoint = "/persistent";
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                };
+
+                "/swap" = {
+                  mountpoint = "/.swapvol";
+                  swap.swapfile.size = "4G";
+                };
+              };
             };
           };
         };
