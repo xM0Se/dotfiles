@@ -48,7 +48,7 @@
       EDITOR = "nvim";
       PAGER = "bat";
     };
-    stateVersion = "25.05";
+    stateVersion = "27.05";
   };
   programs.home-manager.enable = true;
 }

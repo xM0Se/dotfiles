@@ -90,5 +90,5 @@
     pkgs.wget
   ];
 
-  system.stateVersion = "25.05";
+  system.stateVersion = "27.05";
 }

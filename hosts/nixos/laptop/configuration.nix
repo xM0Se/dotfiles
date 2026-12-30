@@ -112,5 +112,5 @@
     max-jobs = 2;
     cores = 2;
   };
-  system.stateVersion = "25.05";
+  system.stateVersion = "27.05";
 }

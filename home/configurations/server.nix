@@ -24,6 +24,6 @@
       self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
     ];
 
-    stateVersion = "25.05";
+    stateVersion = "27.05";
   };
 }
