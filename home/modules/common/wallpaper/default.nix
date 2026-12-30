@@ -7,7 +7,7 @@
   wallpaper = pkgs.fetchurl {
     name = "wallpaper.jpg";
     url = "https://unsplash.com/photos/MNsXlmQ3r1g/download";
-    sha256 = "sha256-pKuX1iriGXUgstcHmRJpb50/4HK/KflFleNQ/zw1xIA=";
+    sha256 = "sha256-uYHEWY98OfZbF3hmLpzIlHNKr90JNnFlKxSTS9e2dzM=";
   };
 in {
   imports = [
